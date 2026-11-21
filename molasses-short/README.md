@@ -96,6 +96,15 @@ machine:
   `npx remotion ffmpeg -f concat -safe 0 -c copy` stitches them. Partition
   the x-fade windows ([1258–1265], [1355–1363], [1419–1427], [1620–1628],
   [1805–1813], ± a couple frames) into their own chunks first.
+- **Even at concurrency 1 a chunk can glitch to white from some frame to its
+  end.** Observed twice in independent chunks (white from frame ~181/356 and
+  ~82/85), always as a hard step to flat 255 with no fade — a fresh Chrome
+  after enough compositing time loses the canvas. Scan every chunk frame by
+  frame (downscale to ~27×48 gray, mean luminance; a designed white flash is
+  a single frame listed in `out/molasses/shots.json` under `flash`, a glitch
+  is a run), re-render only the white tail in sub-chunks under ~90 frames,
+  and assemble with a full ffmpeg build using the concat *filter* with
+  `trim=end_frame=N` so partial chunks join with no keyframe constraints.
 
 ## Layout
 
@@ -117,9 +126,10 @@ SCRIPT.md        the sourced script + shot plan
 ## Open items
 
 - The narration is a machine-TTS placeholder (see Voice above).
-- The bundled render (`out/molasses/molasses-short.mp4`, not in git when
-  ignored) was made at `--scale 1` (1080×1920), not the documented 1.3333
-  (1440×2560): software rendering cost. To re-render at 2K on a GPU machine,
+- The delivered render (`out/molasses/molasses-short.mp4`, not in git when
+  ignored) was made at `--scale 0.75` (810×1440) and upscaled to 1080×1920
+  with lanczos during the mux; not the documented 1.3333 (1440×2560):
+  software rendering cost. To re-render at 2K on a GPU machine,
   use the same pipeline with `--scale 1.3333`.
 - `audio/music.py` still carries the bridge short's section map; retime its
   section table (hook → burst → aftermath) before rendering music.

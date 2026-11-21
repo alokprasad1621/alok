@@ -5,7 +5,7 @@ const serveUrl = await bundle({ entryPoint: new URL('.', import.meta.url).pathna
 const composition = await selectComposition({ serveUrl, id: 'MolassesShort', inputProps: props });
 const t0 = Date.now();
 await renderMedia({
-  composition, serveUrl, codec: 'h264', crf: 16, scale: 1, muted: true, inputProps: props,
+  composition, serveUrl, codec: 'h264', crf: 16, scale: 0.75, muted: true, inputProps: props,
   frameRange: [600, 611], outputLocation: process.argv[2], concurrency: 1,
   timeoutInMilliseconds: 180000, imageFormat: 'jpeg',
   chromiumOptions: { gl: 'swiftshader' },

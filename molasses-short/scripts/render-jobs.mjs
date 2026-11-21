@@ -16,7 +16,7 @@ for (const { name, from, to, out } of jobs) {
   await renderMedia({
     composition, serveUrl, codec: 'h264', crf: 16, scale: 1, muted: true,
     frameRange: [from, to], outputLocation: out, concurrency: 1,
-    timeoutInMilliseconds: 180000, imageFormat: 'jpeg',
+    timeoutInMilliseconds: 180000, imageFormat: 'jpeg', logLevel: 'info',
     chromiumOptions: { gl: 'swiftshader' },
   });
   console.log('OK', name, `${((Date.now() - t0) / 1000).toFixed(0)}s`);
